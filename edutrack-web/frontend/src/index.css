@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: 'Inter', sans-serif;
+  --bg: #070812;
+  --surface: rgba(15, 15, 24, 0.92);
+  --surface-soft: rgba(15, 15, 24, 0.72);
+  --border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-muted: #a1a8c0;
+  --accent: #22d3ee;
+  --accent-strong: #8b5cf6;
+  --focus: rgba(56, 189, 248, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.14), transparent 22%),
+      radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.14), transparent 24%),
+      #070812;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-[28px] border border-white/10 bg-slate-950/75 p-6 shadow-glass backdrop-blur-xl;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-soft;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-2xl bg-gradient-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#6366F130] transition hover:-translate-y-0.5 hover:shadow-2xl;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:bg-white/10;
+  }
+
+  .input-glass {
+    @apply w-full rounded-3xl border border-white/10 bg-white/5 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/20;
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #6366F1 0%, #8B5CF6 50%, #22D3EE 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@layer utilities {
+  .bg-glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(22px);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12), 0 24px 80px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.orb {
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.7), transparent 65%);
+  border-radius: 9999px;
+  filter: blur(18px);
+  position: absolute;
+  z-index: 0;
+  animation: float 8s ease-in-out infinite;
+}
+
+.orb.secondary {
+  background: radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.65), transparent 70%);
+  width: 120px;
+  height: 120px;
+  animation-duration: 10s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}
